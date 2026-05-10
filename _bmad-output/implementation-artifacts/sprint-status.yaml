@@ -1,0 +1,26 @@
+# generated: 2026-05-10
+# last_updated: 2026-05-10T18:30:00Z
+# project: bmad-orchestration-org
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status: backlog | in-progress | done
+# Story Status: backlog | ready-for-dev | in-progress | review | done
+# Retrospective: optional | done
+#
+# Regenerate from epics anytime: run bmad-sprint-planning (skill bmad-sprint-planning).
+
+generated: "2026-05-10"
+last_updated: "2026-05-10T18:30:00Z"
+project: bmad-orchestration-org
+project_key: NOKEY
+tracking_system: file-system
+story_location: "_bmad-output/implementation-artifacts"
+
+development_status:
+  epic-1: in-progress
+  1-1-sprint-tracking-bootstrap: review
+  epic-1-retrospective: optional
