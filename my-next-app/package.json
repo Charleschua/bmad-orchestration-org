@@ -11,7 +11,8 @@
     "lint:fix": "eslint . --fix",
     "test": "jest --config jest.config.cjs --runInBand",
     "test:unit": "jest --config jest.config.cjs --runInBand --selectProjects unit",
-    "test:integration": "jest --config jest.config.cjs --selectProjects integration"
+    "test:integration": "jest --config jest.config.cjs --selectProjects integration",
+    "seed:dev": "tsx scripts/seed-dev-drift.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
@@ -35,6 +36,7 @@
     "jest": "^30.4.2",
     "tailwindcss": "^4",
     "ts-jest": "^29.4.9",
+    "tsx": "^4.20.3",
     "typescript": "^5"
   }
 }
