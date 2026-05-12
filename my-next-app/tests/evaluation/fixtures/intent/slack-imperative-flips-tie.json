@@ -1,0 +1,33 @@
+{
+  "ruleVersion": "rv1",
+  "description": "Lower signal_id wins slack-vs-slack when imperative raises confidence; without +0.2, lexicographically greater UUID would win at same timestamp.",
+  "events": [
+    {
+      "signalId": "00000001-0000-4000-8000-000000000001",
+      "eventTimestamp": "2025-01-01T12:00:00.000Z",
+      "threadId": "thread:imperative-tie",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "status: Alpha line\nplease approve" }
+    },
+    {
+      "signalId": "ffffffff-ffff-4fff-bfff-ffffffffffff",
+      "eventTimestamp": "2025-01-01T12:00:00.000Z",
+      "threadId": "thread:imperative-tie",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "status: Beta" }
+    }
+  ],
+  "expected": {
+    "status": {
+      "value": "Alpha line",
+      "winningSignalId": "00000001-0000-4000-8000-000000000001",
+      "sourceEventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "confidence": 0.7
+    }
+  }
+}

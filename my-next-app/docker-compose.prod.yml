@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Passed at build time for Prisma generation only — not stored in image.
+        DATABASE_URL: ${DATABASE_URL}
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      WEVE_HTTP_USER: ${WEVE_HTTP_USER}
+      WEVE_HTTP_PASSWORD: ${WEVE_HTTP_PASSWORD}
+      RULE_VERSION: ${RULE_VERSION:-}
+      DRIFT_INBOX_SSE_TICK_MS: ${DRIFT_INBOX_SSE_TICK_MS:-4000}
+      SLACK_SIGNING_SECRET: ${SLACK_SIGNING_SECRET:-}
+      JIRA_WEBHOOK_SECRET: ${JIRA_WEBHOOK_SECRET:-}
+      ANCHOR_LINK_SECRET: ${ANCHOR_LINK_SECRET}
+      DLQ_RECOVERY_SECRET: ${DLQ_RECOVERY_SECRET:-}
+      OPERATOR_API_SECRET: ${OPERATOR_API_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - weve_pg_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  weve_pg_prod:

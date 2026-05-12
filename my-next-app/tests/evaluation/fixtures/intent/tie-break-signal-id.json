@@ -1,0 +1,35 @@
+{
+  "ruleVersion": "rv1",
+  "description": "Equal confidence Slack rows with identical timestamps — lexicographically greater UUID wins.",
+  "events": [
+    {
+      "signalId": "ffffffff-ffff-4fff-bfff-ffffffffffff",
+      "eventTimestamp": "2025-03-03T03:03:03.003Z",
+      "threadId": "slack:t:c:z",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "status: Tie B" },
+      "ingestSeq": 404
+    },
+    {
+      "signalId": "00000001-0000-4000-8000-000000000099",
+      "eventTimestamp": "2025-03-03T03:03:03.003Z",
+      "threadId": "slack:t:c:z",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "status: Tie A" },
+      "ingestSeq": 5
+    }
+  ],
+  "expected": {
+    "status": {
+      "value": "Tie B",
+      "winningSignalId": "ffffffff-ffff-4fff-bfff-ffffffffffff",
+      "sourceEventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "confidence": 0.5
+    }
+  }
+}

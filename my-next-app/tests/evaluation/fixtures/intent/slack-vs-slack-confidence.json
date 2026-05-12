@@ -1,0 +1,39 @@
+{
+  "ruleVersion": "rv1",
+  "description": "Equal source tier Slack rows — higher resolver confidence wins even when timestamps differ in the opposite direction.",
+  "confidenceOverrides": {
+    "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa": 0.95,
+    "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb": 0.6
+  },
+  "events": [
+    {
+      "signalId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "eventTimestamp": "2024-01-01T00:00:00.000Z",
+      "threadId": "slack:t:c:thr",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "status: High Confidence Wins" },
+      "ingestSeq": 404
+    },
+    {
+      "signalId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "eventTimestamp": "2024-06-06T06:06:06.006Z",
+      "threadId": "slack:t:c:thr",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "status: Later Yet Weaker Confidence" },
+      "ingestSeq": 11
+    }
+  ],
+  "expected": {
+    "status": {
+      "value": "High Confidence Wins",
+      "winningSignalId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "sourceEventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "confidence": 0.95
+    }
+  }
+}

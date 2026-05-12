@@ -1,0 +1,59 @@
+{
+  "ruleVersion": "rv1",
+  "description": "Different fields accumulate winners independently.",
+  "events": [
+    {
+      "signalId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01",
+      "eventTimestamp": "2025-06-06T06:06:06.006Z",
+      "threadId": "slack:t:c:a",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "status: Blocking" },
+      "ingestSeq": 800
+    },
+    {
+      "signalId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02",
+      "eventTimestamp": "2025-06-06T06:06:06.007Z",
+      "threadId": "slack:t:c:a",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "assignee: qa-bot" },
+      "ingestSeq": 1
+    },
+    {
+      "signalId": "cccccccc-cccc-4ccc-8ccc-cccccccccc03",
+      "eventTimestamp": "2025-06-06T06:06:06.008Z",
+      "threadId": "slack:t:c:a",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "due date: 2025-06-07" },
+      "ingestSeq": 2
+    }
+  ],
+  "expected": {
+    "status": {
+      "value": "Blocking",
+      "winningSignalId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01",
+      "sourceEventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "confidence": 0.5
+    },
+    "assignee": {
+      "value": "qa-bot",
+      "winningSignalId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02",
+      "sourceEventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "confidence": 0.5
+    },
+    "due_date": {
+      "value": "2025-06-07",
+      "winningSignalId": "cccccccc-cccc-4ccc-8ccc-cccccccccc03",
+      "sourceEventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "confidence": 0.5
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "ruleVersion": "rv1",
+  "description": "Jira snapshot outranks implicit Slack-derived value on the same field even when Slack is later.",
+  "events": [
+    {
+      "signalId": "11111111-1111-4111-8111-111111111111",
+      "eventTimestamp": "2024-06-02T15:00:00.000Z",
+      "threadId": "thread:fixtures",
+      "jiraId": null,
+      "eventType": "SlackSignalEvent",
+      "ruleVersion": "rv1",
+      "payload": { "text": "status: Slack Guessed Wrong" },
+      "ingestSeq": 100,
+      "_note": "ingest_seq intentionally huge — reducer must ignore it"
+    },
+    {
+      "signalId": "22222222-2222-4222-8222-222222222222",
+      "eventTimestamp": "2024-06-01T10:00:00.000Z",
+      "threadId": "thread:fixtures",
+      "jiraId": "FX-42",
+      "eventType": "JiraEvent",
+      "ruleVersion": "rv1",
+      "payload": {
+        "fields": {
+          "status": { "name": "Done" },
+          "assignee": null,
+          "duedate": null
+        }
+      },
+      "ingestSeq": 1
+    }
+  ],
+  "expected": {
+    "status": {
+      "value": "Done",
+      "winningSignalId": "22222222-2222-4222-8222-222222222222",
+      "sourceEventType": "JiraEvent",
+      "ruleVersion": "rv1",
+      "confidence": 0.5
+    }
+  }
+}

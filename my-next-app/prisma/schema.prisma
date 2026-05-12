@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Append-only forensic event ledger (architecture §2). No updates/deletes at application layer.
+model event_log {
+  ingest_seq      BigInt    @id @default(autoincrement())
+  signal_id       String    @unique @db.Uuid
+  event_timestamp DateTime  @db.Timestamptz(6)
+  thread_id       String
+  jira_id         String?
+  event_type      String
+  payload         Json
+  rule_version    String
+  schema_version  String
+  merkle_hash     String?
+  ingested_at     DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@index([thread_id], map: "idx_event_log_thread_id")
+  @@index([event_timestamp], map: "idx_event_log_event_timestamp")
+  @@map("event_log")
+}
