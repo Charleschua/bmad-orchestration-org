@@ -1,0 +1,58 @@
+installation:
+  version: 6.6.0
+  installDate: 2026-05-10T09:36:08.022Z
+  lastUpdated: 2026-05-10T09:36:08.022Z
+modules:
+  - name: core
+    version: 6.6.0
+    installDate: 2026-05-10T09:36:03.387Z
+    lastUpdated: 2026-05-10T09:36:07.707Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: bmm
+    version: 6.6.0
+    installDate: 2026-05-10T09:36:03.359Z
+    lastUpdated: 2026-05-10T09:36:07.708Z
+    source: built-in
+    npmPackage: null
+    repoUrl: null
+  - name: bmb
+    version: v1.7.0
+    installDate: 2026-05-10T09:36:03.564Z
+    lastUpdated: 2026-05-10T09:36:07.777Z
+    source: external
+    npmPackage: bmad-builder
+    repoUrl: https://github.com/bmad-code-org/bmad-builder
+    channel: stable
+    sha: 86033fc9aeae2ca6d52c7cdb675c1f4bf17fc1c1
+  - name: cis
+    version: v0.2.0
+    installDate: 2026-05-10T09:36:03.659Z
+    lastUpdated: 2026-05-10T09:36:07.841Z
+    source: external
+    npmPackage: bmad-creative-intelligence-suite
+    repoUrl: https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
+    channel: stable
+    sha: 14a63b893c07173b7a6cfe0fb6a9a72ba51d3cf1
+  - name: tea
+    version: v1.17.0
+    installDate: 2026-05-10T09:36:04.495Z
+    lastUpdated: 2026-05-10T09:36:07.905Z
+    source: external
+    npmPackage: bmad-method-test-architecture-enterprise
+    repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+    channel: stable
+    sha: 4360295a45d8cb55ae89491c8a5fb4b7ac223bf0
+  - name: wds
+    version: v0.1.0
+    installDate: 2026-05-10T09:36:05.197Z
+    lastUpdated: 2026-05-10T09:36:08.022Z
+    source: community
+    npmPackage: bmad-method-wds-expansion
+    repoUrl: https://github.com/bmad-code-org/bmad-method-wds-expansion
+    channel: stable
+    sha: 35500f44eb445fe7ffd12292c58108a81e19e65e
+    registryApprovedTag: v0.1.0
+ides:
+  - cursor

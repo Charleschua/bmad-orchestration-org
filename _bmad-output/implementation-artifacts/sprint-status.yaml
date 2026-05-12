@@ -1,5 +1,5 @@
 # generated: 2026-05-10
-# last_updated: 2026-05-10T18:30:00Z
+# last_updated: 2026-05-12T20:00:00Z
 # project: bmad-orchestration-org
 # project_key: NOKEY
 # tracking_system: file-system
@@ -14,13 +14,38 @@
 # Regenerate from epics anytime: run bmad-sprint-planning (skill bmad-sprint-planning).
 
 generated: "2026-05-10"
-last_updated: "2026-05-10T18:30:00Z"
+last_updated: "2026-05-12T20:00:00Z"
 project: bmad-orchestration-org
 project_key: NOKEY
 tracking_system: file-system
 story_location: "_bmad-output/implementation-artifacts"
 
 development_status:
-  epic-1: in-progress
-  1-1-sprint-tracking-bootstrap: review
-  epic-1-retrospective: optional
+  epic-1: done
+  1-1-sprint-tracking-bootstrap: done
+  epic-1-retrospective: done
+
+  epic-2: done
+  2-1-canonical-event-schema-and-postgresql-append-only-log: done
+  2-2-slack-and-jira-webhook-ingestion-and-normalization: done
+  2-3-quarantine-partition-and-anchor-link-flow: done
+  2-4-idempotency-dlq-and-partition-integrity-hooks: done
+  epic-2-retrospective: done
+
+  epic-3: done
+  3-1-deterministic-field-level-intent-reducer: done
+  3-2-confidence-feature-engine: done
+  3-3-drift-epoch-lifecycle-and-state-projection: done
+  3-4-replay-engine-parity-with-live-evaluation: done
+  epic-3-retrospective: done
+
+  epic-4: done
+  4-1-override-events-api-and-command-handling: done
+  4-2-evaluation-integration-for-override-transitions: done
+  epic-4-retrospective: done
+
+  epic-5: done
+  5-1-drift-inbox-and-card-layout: done
+  5-2-narrative-drift-detail-and-evidence-disclosure: done
+  5-3-calm-realtime-updates-and-integrity-messaging: done
+  epic-5-retrospective: done

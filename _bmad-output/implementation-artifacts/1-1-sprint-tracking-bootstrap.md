@@ -1,6 +1,6 @@
 # Story 1.1: Sprint tracking bootstrap
 
-Status: review
+Status: done
 
 <!-- Optional: run validate-create-story before dev-story for a quality pass. -->
 
@@ -91,14 +91,14 @@ Composer (Cursor agent)
 
 ### Review Findings
 
-- [ ] [Review][Decision] Planning artifacts in `_bmad-output/` are untracked — teammates cloning the repo will lack `prd.md`, `architecture.md`, `epics.md`, `ux-design-front-end-spec.md`; AC #1 requires them to exist for any teammate listing `_bmad-output/planning-artifacts/`
-- [ ] [Review][Patch] `EPIC_STATUSES` includes `"contexted"` and `STORY_STATUSES` includes `"drafted"` — both absent from spec's canonical status lists (AC #2 / Dev Notes STATUS DEFINITIONS) [`tests/test_sprint_status_bootstrap.py:24-27`]
-- [ ] [Review][Patch] Keys matching none of `EPIC_ONLY_RE`, `RETRO_RE`, or `STORY_KEY_RE` silently pass the validation loop with no assertion — malformed keys accepted without error [`tests/test_sprint_status_bootstrap.py:48-54`]
-- [ ] [Review][Patch] `PLANNING.glob("*ux*.md")` is case-sensitive on Linux — UX files with any uppercase characters in the name will not match [`tests/test_sprint_status_bootstrap.py:61`]
-- [ ] [Review][Patch] No guard against missing files or directories — absent `SPRINT_FILE`, `EPICS_FILE`, or `PLANNING` raises cryptic `FileNotFoundError` instead of a clear assertion failure message [`tests/test_sprint_status_bootstrap.py:36-62`]
-- [ ] [Review][Patch] Orphan-key check is one-directional only — no test verifies that every story defined in `epics.md` has a corresponding entry in `sprint-status.yaml` [`tests/test_sprint_status_bootstrap.py`]
-- [ ] [Review][Patch] Slug derivation lacks guards: story title with trailing whitespace produces a trailing-hyphen slug that never matches any sprint key; all-non-alphanumeric title produces an empty slug [`tests/test_sprint_status_bootstrap.py:75-79`]
-- [ ] [Review][Patch] `sprint-status.yaml` STATUS DEFINITIONS comment block omits the `Story Status` line — schema is underdocumented and will mislead editors (Task 2 / Dev Notes) [`_bmad-output/implementation-artifacts/sprint-status.yaml`]
+- [x] [Review][Decision] Planning artifacts in `_bmad-output/` are untracked — teammates cloning the repo will lack `prd.md`, `architecture.md`, `epics.md`, `ux-design-front-end-spec.md`; AC #1 requires them to exist for any teammate listing `_bmad-output/planning-artifacts/` — committed `_bmad-output/` to repo
+- [x] [Review][Patch] `EPIC_STATUSES` includes `"contexted"` and `STORY_STATUSES` includes `"drafted"` — both absent from spec's canonical status lists (AC #2 / Dev Notes STATUS DEFINITIONS) [`tests/test_sprint_status_bootstrap.py:24-27`]
+- [x] [Review][Patch] Keys matching none of `EPIC_ONLY_RE`, `RETRO_RE`, or `STORY_KEY_RE` silently pass the validation loop with no assertion — malformed keys accepted without error [`tests/test_sprint_status_bootstrap.py:48-54`]
+- [x] [Review][Patch] `PLANNING.glob("*ux*.md")` is case-sensitive on Linux — UX files with any uppercase characters in the name will not match [`tests/test_sprint_status_bootstrap.py:61`]
+- [x] [Review][Patch] No guard against missing files or directories — absent `SPRINT_FILE`, `EPICS_FILE`, or `PLANNING` raises cryptic `FileNotFoundError` instead of a clear assertion failure message [`tests/test_sprint_status_bootstrap.py:36-62`]
+- [x] [Review][Patch] Orphan-key check is one-directional only — no test verifies that every story defined in `epics.md` has a corresponding entry in `sprint-status.yaml` [`tests/test_sprint_status_bootstrap.py`]
+- [x] [Review][Patch] Slug derivation lacks guards: story title with trailing whitespace produces a trailing-hyphen slug that never matches any sprint key; all-non-alphanumeric title produces an empty slug [`tests/test_sprint_status_bootstrap.py:75-79`]
+- [x] [Review][Patch] `sprint-status.yaml` STATUS DEFINITIONS comment block omits the `Story Status` line — schema is underdocumented and will mislead editors (Task 2 / Dev Notes) [`_bmad-output/implementation-artifacts/sprint-status.yaml`]
 - [x] [Review][Defer] `project_key: NOKEY` placeholder accepted with no validation [`sprint-status.yaml`] — deferred, pre-existing design decision
 - [x] [Review][Defer] Hardcoded key assertions in `test_sprint_status_schema_and_keys` will silently miss Epic 2+ entries [`tests/test_sprint_status_bootstrap.py:43`] — deferred, pre-existing
 - [x] [Review][Defer] `SPRINT_FILE` read three times across independent tests — no fixture or mocking support [`tests/test_sprint_status_bootstrap.py`] — deferred, pre-existing
