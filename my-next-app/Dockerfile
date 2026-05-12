@@ -5,7 +5,8 @@ WORKDIR /app
 # ── Install dependencies ──────────────────────────────────────────────────────
 FROM base AS deps
 COPY package*.json ./
-RUN npm ci
+# Skip lifecycle scripts: postinstall runs prisma generate, which needs prisma/ (copied only in builder).
+RUN npm ci --ignore-scripts
 
 # ── Build ─────────────────────────────────────────────────────────────────────
 FROM base AS builder
